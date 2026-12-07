@@ -35,14 +35,10 @@
         android:pathData="M65,45.5 L76,34 M65,62.5 L76,74" />
 
     <!-- گره‌های اشتراک‌گذاری (دستگاه‌های متصل) -->
-    <circle
-        android:cx="78"
-        android:cy="32"
-        android:r="4.5"
-        android:fillColor="#00E5FF" />
-    <circle
-        android:cx="78"
-        android:cy="76"
-        android:r="4.5"
-        android:fillColor="#00E676" />
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M78,32 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M78,76 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
 </vector>
