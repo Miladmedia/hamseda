@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.media.projection.MediaProjectionManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -84,6 +85,10 @@ public class MainActivity extends Activity {
         cardShare.setOnClickListener(v -> selectRole(Engine.MODE_SHARE));
 
         findViewById(R.id.btn_add_ip).setOnClickListener(v -> showAddIpDialog());
+        findViewById(R.id.card_about).setOnClickListener(v -> {
+            Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://milad-media.ir"));
+            startActivity(browserIntent);
+        });
         findViewById(R.id.nav_torch).setOnClickListener(v -> {
             Intent intent = new Intent(this, TorchActivity.class);
             startActivity(intent);
