@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">هم‌صدا</string>
+    <string name="app_subtitle">شبکه صوتی و نور همزمان</string>
+    <string name="role_home">شنونده</string>
+    <string name="role_mic">میکروفون</string>
+    <string name="role_speaker">صدای سیستم</string>
+    <string name="role_share">همرسان (رله)</string>
+    <string name="tab_audio">پخش صوت</string>
+    <string name="tab_torch">چراغ و ریتم</string>
+    <string name="torch_title">مدیریت چراغ قوه و ریتم</string>
+    <string name="torch_steady">ثابت</string>
+    <string name="torch_rhythm">ریتم آهنگ</string>
+    <string name="torch_strobe">چشمک‌زن</string>
+</resources>

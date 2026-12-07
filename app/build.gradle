@@ -1,0 +1,77 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.hamseda'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.hamseda"
+        minSdk 29
+        targetSdk 35
+        versionCode 4
+        versionName "4.0"
+
+        // حذف تمام زبان‌های اضافی برای حداقل حجم APK
+        resConfigs "fa"
+    }
+
+    signingConfigs {
+        release {
+            def ksPath = System.getenv("KEYSTORE_PATH")
+            if (ksPath != null && file(ksPath).exists()) {
+                storeFile file(ksPath)
+                storePassword System.getenv("KEYSTORE_PASSWORD") ?: "hamseda123"
+                keyAlias System.getenv("KEY_ALIAS") ?: "hamseda"
+                keyPassword System.getenv("KEY_PASSWORD") ?: "hamseda123"
+            } else {
+                // fallback به کلید دیباگ/موقت در صورت نبودن keystore اختصاصی
+                def fallbackKs = file("${rootProject.projectDir}/release-temp.jks")
+                if (fallbackKs.exists()) {
+                    storeFile fallbackKs
+                    storePassword "hamseda_release"
+                    keyAlias "hamseda"
+                    keyPassword "hamseda_release"
+                }
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingConfigs.release.storeFile != null) {
+                signingConfig signingConfigs.release
+            }
+        }
+        debug {
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += [
+                'META-INF/*.kotlin_module',
+                'META-INF/LICENSE*',
+                'META-INF/NOTICE*',
+                'META-INF/DEPENDENCIES',
+                'kotlin/**',
+                'DebugProbesKt.bin'
+            ]
+        }
+    }
+}
+
+dependencies {
+    // بدون کتابخانه اضافی — ۱۰۰٪ Android Framework خالص برای کمترین حجم و بالاترین سرعت
+}

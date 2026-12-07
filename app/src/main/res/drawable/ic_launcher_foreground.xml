@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- بدنه بلندگو -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,45 L41,45 L55,33 C56.5,31.8 58.5,32.8 58.5,34.7 L58.5,73.3 C58.5,75.2 56.5,76.2 55,75 L41,63 L30,63 C28.3,63 27,61.7 27,60 L27,48 C27,46.3 28.3,45 30,45 Z" />
+
+    <!-- موج صوتی اول (نزدیک) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:pathData="M65,45.5 C69.2,49.5 69.2,58.5 65,62.5" />
+
+    <!-- موج صوتی دوم (میانی) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#00E676"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:pathData="M72.5,39 C79.5,46.5 79.5,61.5 72.5,69" />
+
+    <!-- خطوط اشتراک‌گذاری به گره‌های شبکه -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#7C4DFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M65,45.5 L76,34 M65,62.5 L76,74" />
+
+    <!-- گره‌های اشتراک‌گذاری (دستگاه‌های متصل) -->
+    <circle
+        android:cx="78"
+        android:cy="32"
+        android:r="4.5"
+        android:fillColor="#00E5FF" />
+    <circle
+        android:cx="78"
+        android:cy="76"
+        android:r="4.5"
+        android:fillColor="#00E676" />
+</vector>
